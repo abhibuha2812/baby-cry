@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Side</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #98FB98);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            background: #F5F5DC;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 20px;
+        }
+
+        .child {
+            width: 80px;
+            height: 120px;
+            background: #FF69B4;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .child::before {
+            content: '';
+            width: 60px;
+            height: 60px;
+            background: #FFC0CB;
+            border-radius: 50%;
+            position: absolute;
+            top: -30px;
+        }
+
+        .crying {
+            position: relative;
+        }
+
+        .crying::after {
+            content: '😢';
+            font-size: 30px;
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: tear 2s infinite;
+        }
+
+        @keyframes tear {
+
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        .happy {
+            position: relative;
+        }
+
+        .happy::after {
+            content: '😊';
+            font-size: 30px;
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scene">
+        <div class="child crying" id="cryingChild"></div>
+        <div class="child happy"></div>
+    </div>
+
+    <!-- Audio element for cry sound (replace with your own sound file URL) -->
+    <audio id="crySound" src="/baby-crying-high-pitch-434113.mp3" preload="auto"></audio>
+    <!-- Placeholder sound; replace with a cry sound URL -->
+
+    <script>
+        const cryingChild = document.getElementById('cryingChild');
+        const crySound = document.getElementById('crySound');
+
+        cryingChild.addEventListener('mouseover', () => {
+            crySound.play(); // Play cry sound
+            localStorage.setItem('childCry', 'true'); // Set notification flag for parent
+        });
+
+        cryingChild.addEventListener('mouseout', () => {
+            localStorage.setItem('childCry', 'false'); // Reset flag when mouse leaves
+        });
+    </script>
+</body>
+
+</html>

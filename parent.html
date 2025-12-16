@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Side</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #87CEEB, #98FB98);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            background: #F5F5DC;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            padding: 20px;
+        }
+
+        .parent {
+            width: 100px;
+            height: 150px;
+            background: #FFD700;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .parent::before {
+            content: '';
+            width: 80px;
+            height: 80px;
+            background: #FFA500;
+            border-radius: 50%;
+            position: absolute;
+            top: -40px;
+        }
+
+        .phone {
+            width: 40px;
+            height: 70px;
+            background: #000;
+            border-radius: 10px;
+            position: absolute;
+            top: 20px;
+            right: -20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .notification {
+            width: 30px;
+            height: 20px;
+            background: #FF0000;
+            color: white;
+            font-size: 10px;
+            text-align: center;
+            border-radius: 5px;
+            position: absolute;
+            top: -10px;
+            right: -15px;
+            animation: blink 1s infinite;
+            display: none;
+        }
+
+        @keyframes blink {
+
+            0%,
+            50% {
+                opacity: 1;
+            }
+
+            51%,
+            100% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scene">
+        <div class="parent">
+            <div class="phone">
+                <div class="notification" id="notification">!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const notification = document.getElementById('notification');
+
+        // Request permission for notifications on load
+        if ('Notification' in window) {
+            Notification.requestPermission();
+        }
+
+        // Function to check for notification from child
+        function checkNotification() {
+            const cryFlag = localStorage.getItem('childCry');
+            if (cryFlag === 'true') {
+                notification.style.display = 'block'; // Show visual notification on phone
+                if (Notification.permission === 'granted') {
+                    new Notification('Child Alert!', {
+                        body: 'Your child is crying!',
+                        icon: 'https://via.placeholder.com/64' // Placeholder icon; replace with your own
+                    });
+                }
+            } else {
+                notification.style.display = 'none'; // Hide visual notification
+            }
+        }
+
+        // Check every second
+        setInterval(checkNotification, 1000);
+    </script>
+</body>
+
+</html>
